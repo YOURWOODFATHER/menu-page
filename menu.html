@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食菜单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .menu-container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .menu-header .icon {
+            font-size: 56px;
+            margin-bottom: 10px;
+        }
+
+        .menu-header h1 {
+            font-size: 42px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .menu-header .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .menu-header .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .menu-category {
+            margin-bottom: 40px;
+        }
+
+        .menu-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .category-title .cat-icon {
+            font-size: 28px;
+        }
+
+        .category-title h2 {
+            font-size: 22px;
+            color: #ffd200;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .category-title .line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 210, 0, 0.3);
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 12px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(6px);
+            border-color: rgba(255, 210, 0, 0.3);
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-name {
+            font-size: 17px;
+            color: #e8e8e8;
+            font-weight: 500;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .item-price {
+            font-size: 20px;
+            color: #ffd200;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .item-tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        .tag-hot {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+
+        .tag-new {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+        }
+
+        .tag-recommend {
+            background: rgba(255, 210, 0, 0.2);
+            color: #ffd200;
+        }
+
+        .menu-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .menu-footer p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .menu-container {
+                padding: 30px 20px;
+                border-radius: 16px;
+            }
+
+            .menu-header h1 {
+                font-size: 32px;
+            }
+
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .item-price {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <!-- 头部 -->
+        <div class="menu-header">
+            <div class="icon">🍽️</div>
+            <h1>美 食 菜 单</h1>
+            <p class="subtitle">Tasty Menu</p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- 前菜 -->
+        <div class="menu-category">
+            <div class="category-title">
+                <span class="cat-icon">🥗</span>
+                <h2>前菜 / Appetizers</h2>
+                <span class="line"></span>
+            </div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">凯撒沙拉 <span class="item-tag tag-recommend">推荐</span></span>
+                        <span class="item-desc">新鲜罗马生菜 · 帕玛森芝士 · 自制凯撒酱</span>
+                    </div>
+                    <span class="item-price">¥48</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">香煎鹅肝</span>
+                        <span class="item-desc">法国鹅肝 · 无花果酱 · 烤面包片</span>
+                    </div>
+                    <span class="item-price">¥128</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">意式番茄 bruschetta <span class="item-tag tag-new">新品</span></span>
+                        <span class="item-desc">樱桃番茄 · 新鲜罗勒 · 蒜香法棍</span>
+                    </div>
+                    <span class="item-price">¥42</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主菜 -->
+        <div class="menu-category">
+            <div class="category-title">
+                <span class="cat-icon">🥩</span>
+                <h2>主菜 / Main Course</h2>
+                <span class="line"></span>
+            </div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">澳洲安格斯牛排 <span class="item-tag tag-hot">热门</span></span>
+                        <span class="item-desc">250g 谷饲安格斯 · 黑胡椒汁 · 烤时蔬</span>
+                    </div>
+                    <span class="item-price">¥268</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">香煎三文鱼</span>
+                        <span class="item-desc">挪威三文鱼 · 柠檬黄油汁 · 芦笋</span>
+                    </div>
+                    <span class="item-price">¥168</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">黑松露奶油意面 <span class="item-tag tag-recommend">推荐</span></span>
+                        <span class="item-desc">新鲜黑松露 · 帕玛森芝士 · 手工意面</span>
+                    </div>
+                    <span class="item-price">¥138</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">慢烤羊排</span>
+                        <span class="item-desc">新西兰羊排 · 迷迭香 · 薄荷酱</span>
+                    </div>
+                    <span class="item-price">¥198</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 甜点 -->
+        <div class="menu-category">
+            <div class="category-title">
+                <span class="cat-icon">🍰</span>
+                <h2>甜点 / Desserts</h2>
+                <span class="line"></span>
+            </div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">提拉米苏 <span class="item-tag tag-hot">热门</span></span>
+                        <span class="item-desc">马斯卡彭芝士 · 浓缩咖啡 · 可可粉</span>
+                    </div>
+                    <span class="item-price">¥58</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">法式焦糖布丁</span>
+                        <span class="item-desc">马达加斯加香草 · 焦糖脆壳</span>
+                    </div>
+                    <span class="item-price">¥45</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">熔岩巧克力蛋糕</span>
+                        <span class="item-desc">70% 黑巧克力 · 香草冰淇淋</span>
+                    </div>
+                    <span class="item-price">¥52</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 饮品 -->
+        <div class="menu-category">
+            <div class="category-title">
+                <span class="cat-icon">🍹</span>
+                <h2>饮品 / Beverages</h2>
+                <span class="line"></span>
+            </div>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">鲜榨果汁</span>
+                        <span class="item-desc">橙汁 / 西瓜汁 / 芒果汁</span>
+                    </div>
+                    <span class="item-price">¥38</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">经典莫吉托 <span class="item-tag tag-new">新品</span></span>
+                        <span class="item-desc">薄荷 · 青柠 · 朗姆酒 · 苏打水</span>
+                    </div>
+                    <span class="item-price">¥68</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info">
+                        <span class="item-name">手冲精品咖啡</span>
+                        <span class="item-desc">埃塞俄比亚耶加雪菲 · 单一产地</span>
+                    </div>
+                    <span class="item-price">¥48</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部 -->
+        <div class="menu-footer">
+            <p>✨ 所有价格已含服务费 · 祝您用餐愉快 ✨</p>
+        </div>
+    </div>
+</body>
+</html>
